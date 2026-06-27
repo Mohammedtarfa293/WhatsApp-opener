@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فتح واتساب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:   #1ABCB0;
+      --teal-d: #13958a;
+      --navy:   #1E2D4E;
+      --wa:     #25D366;
+      --wa-d:   #1aab52;
+      --bg:     #f0f4f8;
+      --card:   #ffffff;
+      --muted:  #8a99b3;
+      --err:    #e5534b;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 40px 36px 36px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 4px 32px rgba(30,45,78,.10), 0 1px 4px rgba(30,45,78,.06);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--wa);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-text h1 { font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+    .logo-text p  { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+      letter-spacing: .5px;
+      transition: border-color .2s, background .2s;
+    }
+    input[type="text"]::placeholder { color: var(--muted); font-weight: 400; }
+    input[type="text"]:focus { border-color: var(--teal); background: #fff; }
+    input[type="text"].error { border-color: var(--err); }
+
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .hint.err-msg { color: var(--err); display: none; }
+    .hint.err-msg.visible { display: block; }
+
+    .section-gap { margin-top: 20px; }
+
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--bg);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      resize: vertical;
+      min-height: 80px;
+      outline: none;
+      direction: rtl;
+      transition: border-color .2s, background .2s;
+    }
+    textarea::placeholder { color: var(--muted); }
+    textarea:focus { border-color: var(--teal); background: #fff; }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px;
+      background: var(--wa);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background .18s, transform .12s;
+    }
+    .btn-wa:hover  { background: var(--wa-d); }
+    .btn-wa:active { transform: scale(.97); }
+
+    .copy-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      background: #eaf9f8;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .copy-row.visible { display: flex; }
+    .copy-url {
+      flex: 1;
+      font-size: 12px;
+      color: var(--teal-d);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--teal-d); }
+
+    footer {
+      margin-top: 28px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer a { color: var(--teal); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo-row">
+    <div class="logo-icon">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.36.64 4.57 1.76 6.48L3 29l6.72-1.74A12.93 12.93 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#fff"/>
+        <path d="M22.45 19.56c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07a8.18 8.18 0 01-2.41-1.49 9.04 9.04 0 01-1.67-2.08c-.17-.3 0-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.19 5.06 4.35.71.3 1.26.48 1.69.61.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.07-.12-.27-.2-.57-.35z" fill="#25D366"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>فتح واتساب</h1>
+      <p>أدخل رقم الهاتف وافتح المحادثة مباشرة</p>
+    </div>
+  </div>
+
+  <label for="phone">رقم الهاتف</label>
+  <input
+    type="text"
+    id="phone"
+    placeholder="مثال: 9647723271232"
+    inputmode="numeric"
+    autocomplete="off"
+    oninput="onPhoneInput(this)"
+    onkeydown="handleEnter(event)"
+  />
+  <div class="hint">أدخل الرقم الدولي كاملاً بدون + أو مسافات أو شرطات</div>
+  <div class="hint err-msg" id="errMsg">⚠️ الرقم يجب أن يحتوي على أرقام فقط (7–15 رقم)</div>
+
+  <div class="section-gap">
+    <label for="msg">رسالة مسبقة <span style="color:var(--muted);font-weight:400">(اختياري)</span></label>
+    <textarea id="msg" placeholder="مرحبا، أريد الاستفسار عن..."></textarea>
+  </div>
+
+  <button class="btn-wa" onclick="openWhatsApp()">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.36.64 4.57 1.76 6.48L3 29l6.72-1.74A12.93 12.93 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#fff" fill-opacity=".25"/>
+      <path d="M22.45 19.56c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07a8.18 8.18 0 01-2.41-1.49 9.04 9.04 0 01-1.67-2.08c-.17-.3 0-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.19 5.06 4.35.71.3 1.26.48 1.69.61.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.07-.12-.27-.2-.57-.35z" fill="#fff"/>
+    </svg>
+    فتح واتساب
+  </button>
+
+  <div class="copy-row" id="copyRow">
+    <span class="copy-url" id="copyUrl"></span>
+    <button class="copy-btn" onclick="copyLink()">نسخ الرابط</button>
+  </div>
+</div>
+
+<footer>
+  مدعوم من <a href="https://dawakapp.com" target="_blank">Dawakapp</a>
+</footer>
+
+<script>
+  function clean(raw) {
+    return raw.replace(/[\s\-\+\(\)]/g, '');
+  }
+  function validate(num) {
+    return /^\d{7,15}$/.test(num);
+  }
+  function buildUrl(num, msg) {
+    const base = 'https://wa.me/' + num;
+    return msg.trim() ? base + '?text=' + encodeURIComponent(msg.trim()) : base;
+  }
+  function onPhoneInput(el) {
+    el.classList.remove('error');
+    document.getElementById('errMsg').classList.remove('visible');
+    document.getElementById('copyRow').classList.remove('visible');
+  }
+  function handleEnter(e) {
+    if (e.key === 'Enter') openWhatsApp();
+  }
+  function openWhatsApp() {
+    const raw = document.getElementById('phone').value;
+    const num = clean(raw);
+    const msg = document.getElementById('msg').value;
+    const input = document.getElementById('phone');
+    const errMsg = document.getElementById('errMsg');
+    if (!validate(num)) {
+      input.classList.add('error');
+      errMsg.classList.add('visible');
+      input.focus();
+      return;
+    }
+    const url = buildUrl(num, msg);
+    document.getElementById('copyUrl').textContent = url;
+    document.getElementById('copyRow').classList.add('visible');
+    window.open(url, '_blank');
+  }
+  function copyLink() {
+    const url = document.getElementById('copyUrl').textContent;
+    navigator.clipboard.writeText(url).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      const prev = btn.textContent;
+      btn.textContent = '✓ تم النسخ';
+      setTimeout(() => btn.textContent = prev, 1800);
+    });
+  }
+</script>
+
+</body>
+</html>
